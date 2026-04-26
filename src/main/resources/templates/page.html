@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        textarea, input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .clear-btn {
+            background-color: #f44336;
+        }
+        .clear-btn:hover {
+            background-color: #d32f2f;
+        }
+        .button-group {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>RSA </h1>
+<div class="form-section">
+    <h2>Генерация ключей</h2>
+    <form action="/getKeyPair" method="post" onsubmit="return validateEncryptForm()" id="getKeyPairForm">
+        <div class="button-group">
+            <button type="submit">Сгенерировать ключи</button>
+        </div>
+    </form>
+
+    <div class="result" id="getKeyPairResult">
+        <strong>Публичный ключ E:</strong>
+        <p th:text="${publicKeyE}"></p>
+        <strong>Публичный ключ N:</strong>
+        <p th:text="${publicKeyN}"></p>
+        <strong>Приватный ключ D:</strong>
+        <p th:text="${privateKeyD}"></p>
+    </div>
+</div>
+
+<div class="form-section">
+    <h2>Шифрование</h2>
+    <form action="/encrypt" method="post" onsubmit="return validateEncryptForm()" id="encryptForm">
+        <label for="message">Исходный текст:</label>
+        <textarea id="message" name="message" rows="4" required th:text="${message}"></textarea>
+
+        <label>Публичный ключ E:</label>
+        <input type="text" id="encryptPublicKeyE" name="encryptPublicKeyE" required
+               pattern="[0-9]+" title="Только цифры">
+
+        <label>Публичный ключ N:</label>
+        <input type="text" id="encryptPublicKeyN" name="encryptPublicKeyN" required
+               pattern="[0-9]+" title="Только цифры">
+
+        <div class="button-group">
+            <button type="submit">Зашифровать</button>
+        </div>
+    </form>
+
+    <div class="result" id="encryptResult" th:if="${encryptedMessage}">
+        <strong>Зашифрованное сообщение:</strong>
+        <p th:text="${encryptedMessage}"></p>
+    </div>
+</div>
+
+<!-- Форма для дешифрования -->
+<div class="form-section">
+    <h2>Дешифрование</h2>
+    <form action="/decrypt" method="post" onsubmit="return validateDecryptForm()" id="decryptForm">
+        <label>Зашифрованное сообщение:</label>
+        <input type="text" id="decryptMessage" name="decryptMessage" required
+               pattern="[0-9]+" title="Только цифры">
+
+        <label>Приватный ключ D:</label>
+        <input type="text" id="decryptPrivateKeyD" name="decryptPrivateKeyD" required
+               pattern="[0-9]+" title="Только цифры">
+
+        <label>Публичный ключ N:</label>
+        <input type="text" id="decryptPublicKeyN" name="decryptPublicKeyN" required
+               pattern="[0-9]+" title="Только цифры">
+
+        <div class="button-group">
+            <button type="submit">Расшифровать</button>
+        </div>
+    </form>
+
+    <div class="result" id="decryptResult" th:if="${decryptedText}">
+        <strong>Расшифрованное сообщение:</strong>
+        <p th:text="${decryptedText}"></p>
+    </div>
+</div>
+
+<script>
+
+    function validateCrackForm() {
+        const cryptogram = document.getElementById('cryptogram3').value.trim();
+
+        document.getElementById('error-message2').style.display = 'none';
+        return true; // форма может быть отправлена
+    }
+
+        // Скрываем сообщения об ошибках
+        const errorMessages = form.querySelectorAll('[id^="error-message"]');
+        errorMessages.forEach(msg => {
+            msg.style.display = 'none';
+        });
+
+        // Удаляем блок с результатами
+        if (result) {
+            result.remove();
+        }
+    }
+</script>
+</body>
+</html>
